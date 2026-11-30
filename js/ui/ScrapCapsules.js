@@ -15,6 +15,24 @@ const collectionCopy=()=>CAPSULE_COLLECTION_COPY[locale()]||CAPSULE_COLLECTION_C
 const $=id=>document.getElementById(id);
 const locale=()=>{try{return localStorage.getItem("cosmic-scrap-language")||"en"}catch{return"en"}};
 const copy=CAPSULE_COPY;
+const REWARD_CENTER_COPY={
+ en:{entry:"REWARD CENTER ✧",kicker:"TAVIRO · PILOT REWARDS",title:"REWARD CENTER",subtitle:"Earn capsules through play, daily gifts and milestones. Every reward is cosmetic.",back:"BACK TO HANGAR",intro:"YOUR NEXT DISCOVERY",introCopy:"Open earned capsules and discover new looks for your pilot."},
+ tr:{entry:"ÖDÜL MERKEZİ ✧",kicker:"TAVIRO · PİLOT ÖDÜLLERİ",title:"ÖDÜL MERKEZİ",subtitle:"Oynayarak, günlük hediyelerle ve dönüm noktalarıyla kapsül kazan. Tüm ödüller kozmetiktir.",back:"HANGARA DÖN",intro:"SIRADAKİ KEŞFİN",introCopy:"Kazandığın kapsülleri aç ve pilotun için yeni görünümler keşfet."},
+ "pt-BR":{entry:"CENTRAL DE RECOMPENSAS ✧",kicker:"TAVIRO · RECOMPENSAS DO PILOTO",title:"CENTRAL DE RECOMPENSAS",subtitle:"Ganhe cápsulas jogando, com presentes diários e marcos. Todas as recompensas são cosméticas.",back:"VOLTAR AO HANGAR",intro:"SUA PRÓXIMA DESCOBERTA",introCopy:"Abra cápsulas conquistadas e descubra novos visuais para seu piloto."},
+ es:{entry:"CENTRO DE RECOMPENSAS ✧",kicker:"TAVIRO · PREMIOS DEL PILOTO",title:"CENTRO DE RECOMPENSAS",subtitle:"Consigue cápsulas jugando, con regalos diarios y logros. Todas las recompensas son cosméticas.",back:"VOLVER AL HANGAR",intro:"TU PRÓXIMO DESCUBRIMIENTO",introCopy:"Abre cápsulas ganadas y descubre nuevos estilos para tu piloto."},
+ ru:{entry:"ЦЕНТР НАГРАД ✧",kicker:"TAVIRO · НАГРАДЫ ПИЛОТА",title:"ЦЕНТР НАГРАД",subtitle:"Получай капсулы за игру, ежедневные подарки и достижения. Все награды косметические.",back:"В АНГАР",intro:"ТВОЁ СЛЕДУЮЩЕЕ ОТКРЫТИЕ",introCopy:"Открывай заработанные капсулы и находи новые облики пилота."},
+ id:{entry:"PUSAT HADIAH ✧",kicker:"TAVIRO · HADIAH PILOT",title:"PUSAT HADIAH",subtitle:"Dapatkan kapsul dari permainan, hadiah harian, dan pencapaian. Semua hadiah bersifat kosmetik.",back:"KEMBALI KE HANGGAR",intro:"PENEMUAN BERIKUTNYA",introCopy:"Buka kapsul yang diperoleh dan temukan tampilan baru untuk pilotmu."},
+ de:{entry:"BELOHNUNGSZENTRUM ✧",kicker:"TAVIRO · PILOTENBELOHNUNGEN",title:"BELOHNUNGSZENTRUM",subtitle:"Verdiene Kapseln durchs Spielen, tägliche Geschenke und Meilensteine. Alle Belohnungen sind kosmetisch.",back:"ZURÜCK ZUM HANGAR",intro:"DEINE NÄCHSTE ENTDECKUNG",introCopy:"Öffne verdiente Kapseln und entdecke neue Looks für deinen Piloten."},
+ fr:{entry:"CENTRE DES RÉCOMPENSES ✧",kicker:"TAVIRO · RÉCOMPENSES DU PILOTE",title:"CENTRE DES RÉCOMPENSES",subtitle:"Gagne des capsules en jouant, avec des cadeaux quotidiens et des étapes clés. Toutes les récompenses sont cosmétiques.",back:"RETOUR AU HANGAR",intro:"TA PROCHAINE DÉCOUVERTE",introCopy:"Ouvre les capsules gagnées et découvre de nouveaux styles pour ton pilote."},
+ ja:{entry:"報酬センター ✧",kicker:"TAVIRO · パイロット報酬",title:"報酬センター",subtitle:"プレイ、デイリーギフト、マイルストーンでカプセルを獲得。報酬はすべてコスメティックです。",back:"格納庫に戻る",intro:"次の発見",introCopy:"獲得したカプセルを開けて、パイロットの新しい見た目を見つけよう。"}
+};
+function localizeRewardCenter(){
+ const c=REWARD_CENTER_COPY[locale()]||REWARD_CENTER_COPY.en;
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ set("reward-center-open",c.entry);set("reward-center-kicker",c.kicker);set("reward-center-title",c.title);
+ set("reward-center-subtitle",c.subtitle);set("reward-center-close",c.back);
+ set("reward-center-intro-title",c.intro);set("reward-center-intro-copy",c.introCopy);
+}
 const t=key=>(copy[locale()]||copy.en)[key]||copy.en[key]||key;
 const rewards=COSMETIC_REWARDS;
 // Warm the capsule mark before the full-screen scene is shown, including repeat openings.
@@ -126,13 +144,13 @@ function renderEquipment(){
  }
 }
 function mount(){
- const host=$("skin-shop-content");if(!host)return;
+ const rewardHost=$("reward-center-content"),collectionHost=$("skin-shop-content");if(!rewardHost||!collectionHost)return;
  if(!$("scrap-capsule-open")){
-  const button=document.createElement("button");button.id="scrap-capsule-open";button.className="hub-page-action capsule-shop-button";button.type="button";button.addEventListener("click",openCapsule);host.append(button);
-  const oddsLabel=document.createElement("small");oddsLabel.id="scrap-capsule-odds";oddsLabel.className="capsule-footnote";oddsLabel.textContent=t("odds");host.append(oddsLabel);
+  const button=document.createElement("button");button.id="scrap-capsule-open";button.className="hub-page-action capsule-shop-button";button.type="button";button.addEventListener("click",openCapsule);rewardHost.append(button);
+  const oddsLabel=document.createElement("small");oddsLabel.id="scrap-capsule-odds";oddsLabel.className="capsule-footnote";oddsLabel.textContent=t("odds");rewardHost.append(oddsLabel);
   const countLabel=document.createElement("small");countLabel.id="scrap-capsule-count";countLabel.className="capsule-count";host.append(countLabel);
  }
- if(!$("scrap-capsule-equipment")){const equipment=document.createElement("section");equipment.id="scrap-capsule-equipment";equipment.className="capsule-equipment";host.append(equipment)}
+ if(!$("scrap-capsule-equipment")){const equipment=document.createElement("section");equipment.id="scrap-capsule-equipment";equipment.className="capsule-equipment";collectionHost.append(equipment)}
  renderEquipment();
  if(!$("scrap-capsule-layer")){
   const layer=document.createElement("div");layer.id="scrap-capsule-layer";layer.className="scrap-capsule-layer";layer.hidden=true;
@@ -150,7 +168,7 @@ function mount(){
   const foot=document.createElement("small");foot.className="capsule-footnote";foot.id="scrap-capsule-footnote";
   panel.append(close,protocol,title,beam,art,hint,reveal,skip,reward,foot);layer.append(starCanvas,panel);document.body.append(layer);capsuleStarfield=createCapsuleStarfield(starCanvas);
  }
- refreshButton();localizeModal();
+ refreshButton();localizeModal();localizeRewardCenter();
 }
 function localizeModal(){
  const layer=$("scrap-capsule-layer");if(!layer)return;
@@ -238,7 +256,7 @@ window.addEventListener("cosmic-scrap:daily-capsule-earned",()=>{setCount(count(
 window.addEventListener("cosmic-scrap:region-captured",()=>{
  setCount(count()+1);window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-earned",{detail:{reason:"region-victory"}}));
 });
-window.addEventListener("cosmic-scrap:language-changed",localizeModal);
+window.addEventListener("cosmic-scrap:language-changed",()=>{localizeModal();localizeRewardCenter()});
 window.addEventListener("cosmic-scrap:capsules-restored",()=>{refreshButton();renderEquipment()});
 window.addEventListener("cosmic-scrap:server-cosmetics-restored",renderEquipment);
 window.addEventListener("cosmic-scrap:cosmetics-sold",renderEquipment);
