@@ -428,6 +428,30 @@ window.addEventListener("cosmic-scrap:capsule-reward",event=>{
  toast(translateText("ANADOLU ATEŞİ · ")+translateText("ADDED TO COLLECTION"));
 });
 const skinShopScreen=$("skin-shop-screen"),skinShopOpen=$("skin-shop-open"),skinShopClose=$("skin-shop-close");
+const rewardCenterScreen=$("reward-center-screen"),rewardCenterOpen=$("reward-center-open"),rewardCenterClose=$("reward-center-close");
+rewardCenterOpen?.addEventListener("click",()=>{
+ if(game?.running)return;
+ audio.ui();
+ $("overlay").hidden=true;
+ if(skinShopScreen)skinShopScreen.hidden=true;
+ if(rewardCenterScreen)rewardCenterScreen.hidden=false;
+ rewardCenterClose?.focus();
+});
+rewardCenterClose?.addEventListener("click",()=>{
+ audio.ui();
+ if(rewardCenterScreen)rewardCenterScreen.hidden=true;
+ $("overlay").hidden=false;
+ rewardCenterOpen?.focus();
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&rewardCenterScreen&&!rewardCenterScreen.hidden){
+  event.preventDefault();
+  rewardCenterScreen.hidden=true;
+  $("overlay").hidden=false;
+  rewardCenterOpen?.focus();
+ }
+});
+
 skinShopOpen?.addEventListener("click",()=>{
  if(game?.running)return;
  audio.ui();
