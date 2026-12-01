@@ -205,7 +205,7 @@ test("capsule and collection labels are complete and distinct across all nine lo
   }
  }
  assert.equal(CAPSULE_COPY.ja.odds,"鉱石ランク · 銅 → 鉄 → 銀 → 金 → プラチナ → チタン → 黒曜石 → TAVIRO エリート");
- assert.match(capsule,/cosmic-scrap:language-changed",localizeModal/);
+ assert.match(capsule,/cosmic-scrap:language-changed",\(\)=>\{localizeModal\(\);localizeRewardCenter\(\)\}/);
 });
 
 test("service worker precaches the capsule locale module and refreshes the shell cache",()=>{
