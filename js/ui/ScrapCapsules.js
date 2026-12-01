@@ -174,7 +174,7 @@ function localizeModal(){
  const layer=$("scrap-capsule-layer");if(!layer)return;
  $("scrap-capsule-protocol").textContent=t("protocol");$("scrap-capsule-title").textContent=t("capsule");
  $("scrap-capsule-hint").textContent=t("ready");$("scrap-capsule-reveal").textContent=t("reveal");$("scrap-capsule-skip").textContent=t("skip");$("scrap-capsule-close").setAttribute("aria-label",t("close"));
- $("scrap-capsule-footnote").textContent=t("progress");refreshButton();renderEquipment();
+ $("scrap-capsule-footnote").textContent=t("progress");const odds=$("scrap-capsule-odds");if(odds)odds.textContent=t("odds");refreshButton();renderEquipment();
 }
 function openCapsule(){
  const layer=$("scrap-capsule-layer");if(!layer)return;
