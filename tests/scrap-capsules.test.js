@@ -210,7 +210,7 @@ test("capsule and collection labels are complete and distinct across all nine lo
 
 test("service worker precaches the capsule locale module and refreshes the shell cache",()=>{
  const sw=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");
- assert.match(sw,/CACHE_PREFIX \+ "v28"/);
+ assert.match(sw,/CACHE_PREFIX \+ "v29"/);
  assert.match(sw,/\.\/js\/systems\/CapsuleLocale\.js/);
 });
 
