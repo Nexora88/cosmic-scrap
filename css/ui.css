@@ -1120,4 +1120,7 @@
 .reward-center-intro p{max-width:360px;margin:0;color:#9daec5;font-size:10px;line-height:1.5}
 #reward-center-content .capsule-shop-button{width:100%;min-height:48px;margin:8px 0 4px}
 #reward-center-content .capsule-count,#reward-center-content .capsule-footnote{display:block;text-align:center}
+.reward-center-lore{width:min(100%,520px);margin-top:8px;padding:12px 14px;border:1px solid #293b58;border-radius:10px;background:linear-gradient(120deg,#0c1728aa,#101022aa);text-align:left}
+.reward-center-lore small{display:block;margin-bottom:6px;color:#8ddcf0;font-size:9px;font-weight:800;letter-spacing:.16em}
+.reward-center-lore p{max-width:unset!important;color:#b9c8dc!important;font-size:11px!important;line-height:1.65!important}
 @media(max-width:520px){.reward-center-entry{width:100%}.reward-center-panel{padding:14px 11px}}
