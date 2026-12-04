@@ -11,7 +11,7 @@ const locales = ["en", "tr", "pt-BR", "es", "ru", "id", "de", "fr", "ja"];
 test("TAVIRO capsule origin lore is present in every supported locale", () => {
   const entries = [...capsuleUi.matchAll(/loreTitle:"([^"]+)",loreCopy:"([^"]+)"/g)];
   assert.equal(entries.length, locales.length, "each supported locale must define a lore title and narrative");
-  for (const [title, description] of entries) {
+  for (const [, title, description] of entries) {
     assert.ok(title.trim().length >= 4, "lore title must not be empty");
     assert.ok(description.trim().length >= 30, "lore narrative must contain meaningful copy");
   }
