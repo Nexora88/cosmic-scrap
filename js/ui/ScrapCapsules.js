@@ -4,6 +4,7 @@ import {createCapsuleStarfield} from "./CapsuleStarfield.js";
 import {equipOwnedCosmetic,normalizeOwnedCosmetics,COSMETIC_STORAGE_KEYS} from "../systems/Cosmetics.js";
 import {CAPSULE_DUPLICATE_COMPENSATION,CAPSULE_COLLECTION_COPY,getCapsuleCollectionProgress,appendCapsuleHistory,getCapsuleSellValue,isCapsuleCosmeticSellable} from "../systems/CapsuleCollection.js";
 import {COSMETIC_REWARDS} from "../systems/CosmeticCatalog.js";
+import {localizeCosmetic} from "../systems/CosmeticLocale.js";
 import {isFlagUnlocked} from "../systems/RegionProgress.js";
 
 const KEY="cosmic-scrap-capsules";
@@ -38,17 +39,8 @@ const t=key=>(copy[locale()]||copy.en)[key]||copy.en[key]||key;
 const rewards=COSMETIC_REWARDS;
 // Warm the capsule mark before the full-screen scene is shown, including repeat openings.
 const capsuleLogoPreload=new Image();capsuleLogoPreload.decoding="sync";capsuleLogoPreload.fetchPriority="high";capsuleLogoPreload.src="assets/taviro-logo.svg";
-function localizedRewardName(reward){
- if(reward.id==="anatolian-fire")return t("anatolian-fire");
- if(reward.type==="flag"&&reward.id!=="anatolian-fire"){
-  const points=Array.from(String(reward.value||"")).map(char=>char.codePointAt(0)).filter(point=>point>=127462&&point<=127487);
-  if(points.length>=2){
-   const code=String.fromCharCode(points[0]-127397,points[1]-127397);
-   try{const country=new Intl.DisplayNames([locale()],{type:"region"}).of(code);if(country)return country+" · "+t("flag")}catch{}
-  }
- }
- return reward.name;
-}
+function localizedReward(reward){return localizeCosmetic(reward,locale())}
+function localizedRewardName(reward){return localizedReward(reward).name}
 const rarityColor={copper:"#806044",iron:"#8998a8",silver:"#c9d3df",gold:"#ffd166",platinum:"#7de7f4",titanium:"#b7c7d8",obsidian:"#9b70dc",elite:"#ff4f78"};
 let capsulePhase=0;
 let openingUnlockTimer=null;
@@ -108,7 +100,7 @@ function renderEquipment(){
   if(reward.type==="flag")visual.append(flagImage(reward.value));else visual.textContent=({trail:"〰",ship:"⬡",banner:"⚑",color:"◉",symbol:"✦",aura:"✧",badge:"★"})[reward.type]||"◇";
   const name=document.createElement("strong");name.textContent=localizedRewardName(reward);
   const status=document.createElement("small");status.className="capsule-catalog-status";status.textContent=isOwned?t("catalogOwned"):t("catalogPool");
-  card.append(tier,visual,name,status);catalog.append(card);
+  card.append(tier,visual,name,description,status);catalog.append(card);
  }
  section.append(catalog);
  const items=inventory;
@@ -232,10 +224,12 @@ function openReveal(){
  capsuleStarfield?.setPhase("reveal",reward.rarity,skipCinematic);art.classList.remove("charging","opening","elite-reveal");art.classList.add("revealed");if(!skipCinematic){art.classList.add("supernova");const scene=$("scrap-capsule-layer");scene.classList.add("capsule-warp-shake","capsule-supernova");window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-implosion",{detail:{rarity:reward.rarity}}));setTimeout(()=>{if(layerIsOpen())window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-supernova",{detail:{rarity:reward.rarity}}))},CAPSULE_TIMING.implosion);setTimeout(()=>{art.classList.remove("supernova");scene.classList.remove("capsule-warp-shake","capsule-supernova")},CAPSULE_TIMING.finaleCleanup)}if(reward.rarity==="elite"){art.classList.add("elite-reveal");$("scrap-capsule-layer").classList.add("elite-reveal-scene")}art.dataset.rarity=reward.rarity;window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-reveal",{detail:{rarity:reward.rarity}}));
  box.replaceChildren();box.dataset.rarity=reward.rarity;box.style.setProperty("--capsule-rarity",rarityColor[reward.rarity]||"#7de7f4");box.classList.remove("capsule-card-enter");void box.offsetWidth;lastRevealedReward=reward;
  const tier=document.createElement("small");tier.className="capsule-rarity";tier.style.color=rarityColor[reward.rarity];tier.textContent=t(reward.rarity);
- const title=document.createElement("strong");title.textContent=localizedRewardName(reward);
+ const localized=localizedReward(reward);
+  const title=document.createElement("strong");title.textContent=localized.name;
  const visual=document.createElement("span");visual.className="capsule-reward-visual";
  if(reward.type==="flag")visual.append(flagImage(reward.value));else visual.textContent=({trail:"〰",ship:"⬡",banner:"⚑",color:"◉",symbol:"✦",aura:"✧",badge:"★"})[reward.type]||"◇";
- const type=document.createElement("small");type.className="capsule-reward-type";type.textContent=t(reward.type);
+ const type=document.createElement("small");type.className="capsule-reward-type";type.textContent=localized.typeLabel;
+  const description=document.createElement("p");description.className="capsule-reward-description";description.textContent=localized.description;
  const detail=document.createElement("p");detail.className="capsule-reward-status";detail.textContent=duplicate?t("duplicate")+" · +"+CAPSULE_DUPLICATE_COMPENSATION+" SCRAP CORE":t("owned");
  const persistedInventory=owned();
  const progress=getCapsuleCollectionProgress(rewards,persistedInventory);
@@ -245,7 +239,7 @@ function openReveal(){
  equip.addEventListener("click",()=>{if(!lastRevealedReward||duplicate)return;if(!equipOwnedCosmetic(lastRevealedReward,localStorage))return;notifyCloudSave();window.dispatchEvent(new CustomEvent("cosmic-scrap:cosmetics-changed",{detail:{type:lastRevealedReward.type,value:lastRevealedReward.value}}));equip.textContent=t("equipped");equip.disabled=true});
  const done=document.createElement("button");done.type="button";done.className="mini-button capsule-done-button";done.textContent=t("collect");done.addEventListener("click",()=>{if(layerIsOpen()){$("scrap-capsule-layer").hidden=true;clearTimeout(rewardRevealTimer);capsuleStarfield?.stop();window.dispatchEvent(new Event("cosmic-scrap:capsule-close"))}});
  actions.append(equip,done);
- box.append(tier,title,type,visual,detail,progressLabel,actions);box.hidden=!skipCinematic;if(skipCinematic)box.classList.add("capsule-card-enter");button.hidden=true;$("scrap-capsule-skip").hidden=true;if(!skipCinematic){rewardRevealTimer=setTimeout(()=>{rewardRevealTimer=null;if(!layerIsOpen())return;box.hidden=false;box.classList.add("capsule-card-enter");window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-reward-arrival",{detail:{rarity:reward.rarity,rewardId:reward.id}}));if(reward.rarity==="elite")window.dispatchEvent(new CustomEvent("cosmic-scrap:elite-reveal",{detail:{rewardId:reward.id}}))},CAPSULE_TIMING.rewardArrival)}
+ box.append(tier,title,type,description,visual,detail,progressLabel,actions);box.hidden=!skipCinematic;if(skipCinematic)box.classList.add("capsule-card-enter");button.hidden=true;$("scrap-capsule-skip").hidden=true;if(!skipCinematic){rewardRevealTimer=setTimeout(()=>{rewardRevealTimer=null;if(!layerIsOpen())return;box.hidden=false;box.classList.add("capsule-card-enter");window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-reward-arrival",{detail:{rarity:reward.rarity,rewardId:reward.id}}));if(reward.rarity==="elite")window.dispatchEvent(new CustomEvent("cosmic-scrap:elite-reveal",{detail:{rewardId:reward.id}}))},CAPSULE_TIMING.rewardArrival)}
  if(reward.rarity==="elite"){const signature=document.createElement("small");signature.className="capsule-elite-signature";signature.textContent=t("eliteSignature");box.append(signature)}
  if(skipCinematic){$("scrap-capsule-hint").textContent=t("owned");window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-reward-arrival",{detail:{rarity:reward.rarity,rewardId:reward.id}}));if(reward.rarity==="elite")window.dispatchEvent(new CustomEvent("cosmic-scrap:elite-reveal",{detail:{rewardId:reward.id}}))}else setTimeout(()=>{if(layerIsOpen())$("scrap-capsule-hint").textContent=t("owned")},CAPSULE_TIMING.rewardArrival);renderEquipment();
 }
