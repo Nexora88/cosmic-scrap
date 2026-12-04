@@ -253,7 +253,7 @@ window.addEventListener("cosmic-scrap:daily-capsule-earned",()=>{setCount(count(
 window.addEventListener("cosmic-scrap:region-captured",()=>{
  setCount(count()+1);window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-earned",{detail:{reason:"region-victory"}}));
 });
-window.addEventListener("cosmic-scrap:language-changed",()=>{localizeModal();localizeRewardCenter()});
+window.addEventListener("cosmic-scrap:language-changed",()=>{localizeModal();localizeRewardCenter();renderEquipment()});
 window.addEventListener("cosmic-scrap:capsules-restored",()=>{refreshButton();renderEquipment()});
 window.addEventListener("cosmic-scrap:server-cosmetics-restored",renderEquipment);
 window.addEventListener("cosmic-scrap:cosmetics-sold",renderEquipment);
