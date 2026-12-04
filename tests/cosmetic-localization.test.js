@@ -17,7 +17,7 @@ test("all 166 cosmetics have a localized name, type and meaningful description i
       if (locale !== "en") {
         assert.notEqual(copy.name, reward.name, locale + " English fallback for " + reward.id);
         if (reward.type !== "flag") {
-          const sourceWords = (reward.id === "anatolian-fire" ? ["Anatolian", "Flame"] : reward.name.split(/\\s+/)).filter(word => word !== "TAVIRO");
+          const sourceWords = (reward.id === "anatolian-fire" ? ["Anatolian", "Flame"] : reward.name.split(/\s+/)).filter(word => word !== "TAVIRO");
           for (const word of sourceWords) assert.ok(COSMETIC_NAME_WORDS[locale]?.[word], locale + " missing translated name token " + word + " in " + reward.id);
         }
       }
