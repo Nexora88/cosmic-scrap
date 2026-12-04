@@ -39,7 +39,7 @@ const t=key=>(copy[locale()]||copy.en)[key]||copy.en[key]||key;
 const rewards=COSMETIC_REWARDS;
 // Warm the capsule mark before the full-screen scene is shown, including repeat openings.
 const capsuleLogoPreload=new Image();capsuleLogoPreload.decoding="sync";capsuleLogoPreload.fetchPriority="high";capsuleLogoPreload.src="assets/taviro-logo.svg";
-function localizedReward(reward){return localizeCosmetic(reward,locale())}
+function localizedReward(reward){const localized=localizeCosmetic(reward,locale());if(reward.id==="anatolian-fire")localized.name=t("anatolian-fire");return localized}
 function localizedRewardName(reward){return localizedReward(reward).name}
 const rarityColor={copper:"#806044",iron:"#8998a8",silver:"#c9d3df",gold:"#ffd166",platinum:"#7de7f4",titanium:"#b7c7d8",obsidian:"#9b70dc",elite:"#ff4f78"};
 let capsulePhase=0;
