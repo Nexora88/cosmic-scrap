@@ -22,6 +22,7 @@ test("TAVIRO capsule origin lore is present in every supported locale", () => {
 test("Reward Center contains accessible lore targets and offline cache is versioned", () => {
   assert.match(indexHtml, /id="reward-center-lore-title"/);
   assert.match(indexHtml, /id="reward-center-lore-copy"/);
-  assert.match(serviceWorker, /CACHE_PREFIX \+ "v30"/);
+  assert.match(serviceWorker, /CACHE_PREFIX \+ "v31"/);
+  assert.match(serviceWorker, /\.\/js\/systems\/CosmeticLocale\.js/);
   assert.match(serviceWorker, /\.\/js\/ui\/ScrapCapsules\.js/);
 });
