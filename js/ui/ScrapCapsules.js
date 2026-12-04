@@ -98,7 +98,9 @@ function renderEquipment(){
   const tier=document.createElement("small");tier.className="capsule-catalog-rarity";tier.style.color=rarityColor[reward.rarity];tier.textContent=t(reward.rarity);
   const visual=document.createElement("span");visual.className="capsule-catalog-visual";
   if(reward.type==="flag")visual.append(flagImage(reward.value));else visual.textContent=({trail:"〰",ship:"⬡",banner:"⚑",color:"◉",symbol:"✦",aura:"✧",badge:"★"})[reward.type]||"◇";
-  const name=document.createElement("strong");name.textContent=localizedRewardName(reward);
+  const localized=localizedReward(reward);
+  const name=document.createElement("strong");name.textContent=localized.name;
+  const description=document.createElement("small");description.className="capsule-catalog-description";description.textContent=localized.description;
   const status=document.createElement("small");status.className="capsule-catalog-status";status.textContent=isOwned?t("catalogOwned"):t("catalogPool");
   card.append(tier,visual,name,description,status);catalog.append(card);
  }
