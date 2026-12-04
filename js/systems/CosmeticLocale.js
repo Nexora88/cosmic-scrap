@@ -48,7 +48,9 @@ export function localizeCosmetic(reward, locale = "en") {
   }
   const copy = TYPE_COPY[lang] || TYPE_COPY.en;
   const [typeLabel, description] = copy[reward.type] || copy.badge;
-  return { name, typeLabel, description, rarityLabel: (RARITY_COPY[lang] || RARITY_COPY.en)[reward.rarity] || reward.rarity };
+  const uniqueDescription = lang === "ja" ? name + "：" + description : name + " · " + description;
+  return { name, typeLabel, description: uniqueDescription, rarityLabel: (RARITY_COPY[lang] || RARITY_COPY.en)[reward.rarity] || reward.rarity };
 }
+export const COSMETIC_NAME_WORDS = WORDS;
 export const COSMETIC_LOCALES = Object.freeze(Object.keys(RARITY_COPY));
 export const COSMETIC_TYPES = Object.freeze(["flag","banner","ship","color","trail","symbol","aura","badge"]);
