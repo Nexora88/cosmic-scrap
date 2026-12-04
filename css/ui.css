@@ -1124,3 +1124,6 @@
 .reward-center-lore small{display:block;margin-bottom:6px;color:#8ddcf0;font-size:9px;font-weight:800;letter-spacing:.16em}
 .reward-center-lore p{max-width:unset!important;color:#b9c8dc!important;font-size:11px!important;line-height:1.65!important}
 @media(max-width:520px){.reward-center-entry{width:100%}.reward-center-panel{padding:14px 11px}}
+
+/* Localized cosmetic descriptions stay readable in both catalogue and reveal cards. */
+.capsule-catalog-description{max-width:100%;color:#91a8bb;font-size:8px;line-height:1.35;overflow-wrap:anywhere}.capsule-reward-description{max-width:30rem;margin:4px auto 10px;color:#b8c9d8;font-size:clamp(11px,1.8vw,13px);line-height:1.5;text-align:center}.capsule-catalog-card{align-content:start}.capsule-catalog-card strong{min-height:2.5em;display:flex;align-items:center;justify-content:center}
