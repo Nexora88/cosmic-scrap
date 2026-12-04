@@ -100,16 +100,18 @@ function renderEquipment(){
   if(reward.type==="flag")visual.append(flagImage(reward.value));else visual.textContent=({trail:"〰",ship:"⬡",banner:"⚑",color:"◉",symbol:"✦",aura:"✧",badge:"★"})[reward.type]||"◇";
   const localized=localizedReward(reward);
   const name=document.createElement("strong");name.textContent=localized.name;
+  const type=document.createElement("small");type.className="capsule-catalog-type";type.textContent=localized.typeLabel;
   const description=document.createElement("small");description.className="capsule-catalog-description";description.textContent=localized.description;
   const status=document.createElement("small");status.className="capsule-catalog-status";status.textContent=isOwned?t("catalogOwned"):t("catalogPool");
-  card.append(tier,visual,name,description,status);catalog.append(card);
+  card.append(tier,visual,name,type,description,status);catalog.append(card);
  }
  section.append(catalog);
  const items=inventory;
  if(!items.length){const note=document.createElement("p");note.textContent=t("noItems");section.append(note)}
  for(const item of items){
   const row=document.createElement("div");row.className="capsule-collection-item";
-  const name=document.createElement("span");name.textContent=localizedRewardName(item)+" · "+t(item.type);row.append(name);
+  const localized=localizedReward(item);
+  const name=document.createElement("span");name.textContent=localized.name+" · "+localized.typeLabel;row.append(name);
   {
    const button=document.createElement("button");button.type="button";button.className="mini-button";
    const key=COSMETIC_STORAGE_KEYS[item.type];button.textContent=localStorage.getItem(key)===item.value?t("equipped"):t("equip");
@@ -221,7 +223,7 @@ function openReveal(){
  const history=appendCapsuleHistory(read(HISTORY,[]),{rewardId:reward.id,rarity:reward.rarity,duplicate,compensation,earnedAt:new Date().toISOString()},20);write(HISTORY,history);
  if(duplicate)window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-duplicate",{detail:{amount:compensation}}));
  if(!duplicate){inventory.push(reward);write(OWNED,normalizeOwnedCosmetics(inventory))}
- if(reward.type==="flag"&&!duplicate)window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-reward",{detail:{flag:reward.value,name:reward.name}}));
+ if(reward.type==="flag"&&!duplicate)window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-reward",{detail:{flag:reward.value,name:localizedRewardName(reward)}}));
  if(!duplicate)window.dispatchEvent(new CustomEvent("cosmic-scrap:cosmetic-reward",{detail:reward}));
  capsuleStarfield?.setPhase("reveal",reward.rarity,skipCinematic);art.classList.remove("charging","opening","elite-reveal");art.classList.add("revealed");if(!skipCinematic){art.classList.add("supernova");const scene=$("scrap-capsule-layer");scene.classList.add("capsule-warp-shake","capsule-supernova");window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-implosion",{detail:{rarity:reward.rarity}}));setTimeout(()=>{if(layerIsOpen())window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-supernova",{detail:{rarity:reward.rarity}}))},CAPSULE_TIMING.implosion);setTimeout(()=>{art.classList.remove("supernova");scene.classList.remove("capsule-warp-shake","capsule-supernova")},CAPSULE_TIMING.finaleCleanup)}if(reward.rarity==="elite"){art.classList.add("elite-reveal");$("scrap-capsule-layer").classList.add("elite-reveal-scene")}art.dataset.rarity=reward.rarity;window.dispatchEvent(new CustomEvent("cosmic-scrap:capsule-reveal",{detail:{rarity:reward.rarity}}));
  box.replaceChildren();box.dataset.rarity=reward.rarity;box.style.setProperty("--capsule-rarity",rarityColor[reward.rarity]||"#7de7f4");box.classList.remove("capsule-card-enter");void box.offsetWidth;lastRevealedReward=reward;
