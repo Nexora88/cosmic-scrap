@@ -5,6 +5,7 @@ import { CAPSULE_COPY } from "../js/systems/CapsuleLocale.js";
 import { CAPSULE_COLLECTION_COPY } from "../js/systems/CapsuleCollection.js";
 const capsule=fs.readFileSync(new URL("../js/ui/ScrapCapsules.js",import.meta.url),"utf8");
 const capsuleLocale=fs.readFileSync(new URL("../js/systems/CapsuleLocale.js",import.meta.url),"utf8");
+const cosmeticLocale=fs.readFileSync(new URL("../js/systems/CosmeticLocale.js",import.meta.url),"utf8");
 const catalog=fs.readFileSync(new URL("../js/systems/CosmeticCatalog.js",import.meta.url),"utf8");
 const region=fs.readFileSync(new URL("../js/systems/RegionProgress.js",import.meta.url),"utf8");
 test("Scrap Capsule awards one free capsule every five finalized runs",()=>{
@@ -90,7 +91,7 @@ test("all nine locales provide translated names for every capsule collectible",(
   assert.ok(capsuleLocale.includes(JSON.stringify(id)+":"),"missing collectible locale key "+id);
  }
  for(const locale of locales)assert.ok(capsuleLocale.includes(locale==="pt-BR"?'"pt-BR": {':locale+": {"),"missing locale copy "+locale);
- assert.match(capsule,/title\.textContent=localizedRewardName\(reward\)/);
+ assert.match(capsule,/title\.textContent=localized\.name/);
 });
 
 test("capsule reveal places the TAVIRO wordmark at the center of the opening scene",()=>{
@@ -131,8 +132,8 @@ test("capsule reveal waits for the shell-opening transition and localizes the El
 
 
 test("country flag reward names use the active locale's region display names",()=>{
- assert.match(capsule,/new Intl\.DisplayNames\(\[locale\(\)\],\{type:"region"\}\)/);
- assert.match(capsule,/localizedRewardName\(reward\)/);
+ assert.match(cosmeticLocale,/new Intl\.DisplayNames\(\[lang\], \{ type: "region" \}\)/);
+ assert.match(capsule,/localizedReward\(reward\)/);
 });
 
 test("capsule skip safely reveals the earned reward without changing its identity",()=>{
