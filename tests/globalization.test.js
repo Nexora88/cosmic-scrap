@@ -332,7 +332,7 @@ test("all remaining visible hangar, account and ranking strings are translated i
 test("live galaxy HUD resolves every region through the shared locale dictionary",async()=>{
  const hud=await readFile(new URL("../js/ui/HUD.js",import.meta.url),"utf8");
  assert.match(hud,/translateText\("GALAXY"\)/);
- assert.match(hud,/translateText\(g\.region\.name\.en\)/);
+ assert.match(hud,/g\.region\.name\[lang\]\|\|g\.region\.name\.en/);
  assert.doesNotMatch(hud,/lang==="tr"\?["']GALAKSİ/);
 });
 

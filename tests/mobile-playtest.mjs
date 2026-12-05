@@ -243,7 +243,7 @@ accessibility.checks.push("Escape key pauses and resumes the run");
 
 await page.locator("#pause-menu").click();
 await page.evaluate(() => localStorage.setItem("cosmic-scrap-capsules", "1"));
-await page.locator("#skin-shop-open").click();
+await page.locator("#reward-center-open").click();
 await page.locator("#scrap-capsule-open").click();
 const capsuleBounds = await page.locator("#scrap-capsule-layer").evaluate(layer => {
   const panel = layer.querySelector(".scrap-capsule-panel");

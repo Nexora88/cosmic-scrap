@@ -1109,3 +1109,23 @@
   .scrap-capsule-reward .capsule-reward-visual:before,.scrap-capsule-reward .capsule-reward-visual:after{animation:none!important}
   .scrap-capsule-layer.capsule-supernova .scrap-capsule-reward.capsule-card-enter{animation:none!important}
 }
+
+/* Separate earned-reward destination; capsules no longer live inside the cosmetic shop. */
+.reward-center-entry{margin:10px auto 8px;border-color:#6c55a4;background:linear-gradient(115deg,#17132a,#0b1320)}
+.reward-center-entry .board-entry-icon{color:#d6a8ff;text-shadow:0 0 14px #a66cff}
+.reward-center-panel{border-color:#493b70;background:radial-gradient(ellipse at 50% 0%,#251b3e 0%,#0a101a 48%,#070b12 100%)}
+.reward-center-intro{display:grid;justify-items:center;gap:8px;margin:8px 0 16px;padding:18px 12px;border:1px solid #40335e;border-radius:14px;background:linear-gradient(145deg,#17152a,#0b1220);text-align:center}
+.reward-center-emblem{display:grid;place-items:center;width:48px;height:48px;border:1px solid #a77ce8;border-radius:50%;color:#e1c5ff;font-size:27px;box-shadow:0 0 24px #9c6ae755,inset 0 0 18px #9c6ae722}
+.reward-center-intro strong{color:#e9dcff;font-size:11px;letter-spacing:.16em}
+.reward-center-intro p{max-width:360px;margin:0;color:#9daec5;font-size:10px;line-height:1.5}
+#reward-center-content .capsule-shop-button{width:100%;min-height:48px;margin:8px 0 4px}
+#reward-center-content .capsule-count,#reward-center-content .capsule-footnote{display:block;text-align:center}
+.reward-center-lore{width:min(100%,520px);margin-top:8px;padding:12px 14px;border:1px solid #293b58;border-radius:10px;background:linear-gradient(120deg,#0c1728aa,#101022aa);text-align:left}
+.reward-center-lore small{display:block;margin-bottom:6px;color:#8ddcf0;font-size:9px;font-weight:800;letter-spacing:.16em}
+.reward-center-lore p{max-width:unset!important;color:#b9c8dc!important;font-size:11px!important;line-height:1.65!important}
+@media(max-width:520px){.reward-center-entry{width:100%}.reward-center-panel{padding:14px 11px}}
+
+/* Localized cosmetic descriptions stay readable in both catalogue and reveal cards. */
+.capsule-catalog-description{max-width:100%;color:#91a8bb;font-size:8px;line-height:1.35;overflow-wrap:anywhere}.capsule-reward-description{max-width:30rem;margin:4px auto 10px;color:#b8c9d8;font-size:clamp(11px,1.8vw,13px);line-height:1.5;text-align:center}.capsule-catalog-card{align-content:start}.capsule-catalog-card strong{min-height:2.5em;display:flex;align-items:center;justify-content:center}
+
+.capsule-catalog-type{color:#8bdcf0;font-size:8px;font-weight:800;letter-spacing:.06em}.capsule-catalog-description{min-height:3.8em}

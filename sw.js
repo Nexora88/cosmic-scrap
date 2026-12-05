@@ -1,6 +1,6 @@
 const CACHE_PREFIX = "taviro-shell-";
 // Bump this version when shipping a new shell so stale cached modules are replaced.
-const CACHE_NAME = CACHE_PREFIX + "v28";
+const CACHE_NAME = CACHE_PREFIX + "v32";
 const MUSIC_CACHE_NAME = CACHE_PREFIX + "music-v1";
 const CORE_ASSETS = [
   "./",
@@ -49,6 +49,8 @@ const CORE_ASSETS = [
   "./js/systems/CapsuleCollection.js",
   "./js/systems/CapsuleLocale.js",
   "./js/systems/CosmeticCatalog.js",
+  "./js/systems/CosmeticLocale.js",
+  "./js/systems/VibrationLocale.js",
   "./js/systems/CloudSave.js",
   "./js/systems/CombatSystem.js",
   "./js/systems/ComboSystem.js",
