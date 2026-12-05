@@ -20,6 +20,7 @@ import {applyDuplicateCompensation,getCapsuleSellValue,isCapsuleCosmeticSellable
 import {COSMETIC_REWARDS} from "./systems/CosmeticCatalog.js";
 import {COSMETIC_STORAGE_KEYS,normalizeOwnedCosmetics} from "./systems/Cosmetics.js";
 import {CAPSULE_COPY} from "./systems/CapsuleLocale.js";
+import {getVibrationCopy,localizeVibrationUI} from "./systems/VibrationLocale.js";
 import {FLAG_UNLOCKS,FLAG_PRICES,captureRegion,recordRaidWin,isFlagUnlocked,isSkinUnlocked,countryCodeForFlag,purchaseFlag} from "./systems/RegionProgress.js";
 const $=id=>document.getElementById(id),canvas=$("game"),input=new Input(canvas),hud=new HUD(),levelScreen=new LevelUpScreen(),deathScreen=new DeathScreen(),mainMenu=new MainMenu(),metaMenu=new UpgradeMenu();
 if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)$("app").classList.add("low-end-device");
@@ -186,6 +187,9 @@ $("export-playtest-log")?.addEventListener("click",()=>{try{const logs=JSON.pars
 window.addEventListener("resize",()=>game?.resize());
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&game?.running&&$("settings-screen").hidden){event.preventDefault();$("pause").click()}});
 const soundSetting=$("setting-sound"),volumeSetting=$("setting-volume"),vibrationSetting=$("setting-vibration"),effectsSetting=$("setting-reduced-effects");
+const activeLocale=()=>{try{return localStorage.getItem("cosmic-scrap-language")||"en"}catch{return"en"}};
+const updateVibrationLocale=()=>localizeVibrationUI(activeLocale());
+updateVibrationLocale();window.addEventListener("cosmic-scrap:language-changed",updateVibrationLocale);
 if(soundSetting)soundSetting.checked=audio.enabled;
 if(volumeSetting){volumeSetting.value=String(Math.round(audio.volume*100));$("setting-volume-value").textContent=Math.round(audio.volume*100)+"%"}
 if(vibrationSetting)vibrationSetting.checked=audio.vibration;
