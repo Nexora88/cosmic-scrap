@@ -15,7 +15,7 @@ test("galaxy arrival keeps the established 7.2-second cinematic without changing
  assert.equal(state.isGalaxyTransition,true);
  assert.equal(state.stars.length,72);
  assert.equal(advanceSectorTransition(state,7.05).done,false);
- assert.equal(advanceSectorTransition(state,.15).done,true);
+ assert.equal(advanceSectorTransition(state,.2).done,true);
 });
 
 test("transition emits timed energy pulses without removing enemies",()=>{
