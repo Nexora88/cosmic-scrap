@@ -53,7 +53,7 @@ test("sector unlock keeps the energetic gameplay bed and plays a short bright st
   const sectorUnlock = main.match(/sectorUnlock\(\)\{([^}]+)\}/)?.[1] || "";
   assert.ok(sectorUnlock, "sector unlock audio handler must exist");
   assert.doesNotMatch(sectorUnlock, /scene:\\?"discovery/);
-  assert.match(main, /galaxyDiscovery\(\)\{window\.dispatchEvent/);
+  assert.match(main, /galaxyDiscovery\(\)\{this\.tone/);
   assert.match(sectorUnlock, /this\.tone\(520/);
   assert.match(sectorUnlock, /this\.tone\(880/);
   assert.match(sectorUnlock, /this\.haptic\("sector"\)/);
