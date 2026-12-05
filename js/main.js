@@ -120,7 +120,7 @@ class AudioSystem{
  riftSeal(){this.tone(440,.12,"sine",.025,660)}
  riftEcho(){this.tone(300,.1,"triangle",.02,500)}
  sectorUnlock(){/* Keep the energetic gameplay soundtrack running; use a short, bright unlock sting instead of replacing it with the slow discovery bed. */this.tone(520,.12,"triangle",.04,980);setTimeout(()=>this.tone(880,.16,"sine",.035,1480),85);this.haptic("sector")}
- galaxyDiscovery(){window.dispatchEvent(new CustomEvent("taviro:music-scene",{detail:{scene:"discovery",duration:8500}}))}
+ galaxyDiscovery(){this.tone(180,.42,"sine",.055,620);setTimeout(()=>this.tone(420,.38,"triangle",.045,1180),170);setTimeout(()=>this.tone(920,.5,"sine",.04,1680),430);this.haptic("galaxy");window.dispatchEvent(new CustomEvent("taviro:music-scene",{detail:{scene:"discovery",duration:7200}}))}
  capsuleCharge(){this.tone(92,.34,"sine",.055,240);this.tone(440,.18,"triangle",.024,680);this.haptic("capsuleCharge")}
  capsuleRelease(){this.tone(160,.48,"sawtooth",.05,920);this.tone(760,.2,"sine",.022,1480);this.haptic("capsuleWarp")}
  capsuleGlitch(){this.tone(1240,.11,"square",.028,180);this.tone(260,.18,"sawtooth",.018,70);this.haptic("capsuleGlitch")}
