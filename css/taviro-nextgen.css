@@ -1,0 +1,231 @@
+/* TAVIRO NEXT — unified player-facing design system.
+   Loaded after the legacy sheets so every screen shares one visual language.
+   Keep gameplay layout and existing component behavior intact. */
+:root{
+  color-scheme:dark;
+  --bg:#050914;--panel:rgba(9,15,27,.96);--line:#26364b;--white:#edf6ff;
+  --muted:#8da2bb;--blue:#65d9ff;--red:#ff637d;--green:#7fffd0;
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --glow:0 0 24px rgba(74,199,255,.22);
+  --tn-surface:linear-gradient(145deg,rgba(16,29,48,.96),rgba(6,11,21,.98));
+  --tn-border:rgba(117,171,216,.2);
+  --tn-shadow:0 26px 90px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.035);
+}
+html,body,#app{background:#050914}
+body{background:radial-gradient(ellipse at 50% -18%,#16314c 0,transparent 48%),#050914;color:var(--white)}
+button,input,select,textarea{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* Shared screen frame */
+.overlay{
+  padding:clamp(12px,3vw,32px);
+  background:radial-gradient(ellipse at 50% 0%,rgba(30,83,122,.22),transparent 55%),rgba(1,4,10,.84);
+  backdrop-filter:blur(12px) saturate(125%);
+  overscroll-behavior:contain;
+}
+.panel{
+  width:min(100%,560px);
+  max-height:calc(100dvh - 32px);
+  padding:clamp(22px,4vw,38px);
+  border:1px solid var(--tn-border);
+  border-radius:22px;
+  background:var(--tn-surface);
+  box-shadow:var(--tn-shadow);
+  text-align:left;
+  position:relative;
+  isolation:isolate;
+}
+.panel:before{
+  content:"";position:absolute;inset:0 18% auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(126,220,255,.45),transparent);
+  pointer-events:none;
+}
+.panel h1,.panel h2{letter-spacing:-.045em;line-height:1.04}
+.panel h1{font-size:clamp(34px,7vw,58px)}
+.panel h2{font-size:clamp(25px,5vw,38px)}
+.panel h1 span,.panel h2 span{color:var(--blue);text-shadow:0 0 25px rgba(76,199,255,.2)}
+.eyebrow{color:#83dfff;font-size:9px;letter-spacing:.2em}
+.lead{color:#a8bad0;font-size:13px;line-height:1.65}
+.micro{color:#91a7bf;line-height:1.55}
+.text-button{min-height:40px;padding:10px 13px;border-radius:10px;color:#9edfff;letter-spacing:.08em}
+.text-button:hover{background:rgba(81,180,231,.1);color:#e8f8ff}
+.primary-button{
+  min-height:52px;padding:15px 20px;border-radius:12px;
+  background:linear-gradient(110deg,#eafaff,#8edfff);
+  color:#04101b;letter-spacing:.1em;
+  box-shadow:0 8px 30px rgba(65,190,255,.16),inset 0 1px rgba(255,255,255,.8);
+}
+.primary-button:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(65,190,255,.28)}
+.primary-button:active{transform:translateY(0) scale(.99)}
+.mini-button,.icon-button,.language-picker-current{
+  border:1px solid var(--tn-border);border-radius:10px;
+  background:rgba(11,22,37,.9);color:#d7ecff;
+}
+.mini-button{min-height:38px;padding:8px 12px}
+.icon-button{width:42px;height:42px}
+.language-picker-current{min-height:42px;padding:8px 12px}
+.language-picker-options{border:1px solid var(--tn-border);border-radius:12px;background:#091321;box-shadow:var(--tn-shadow)}
+.language-picker-options [role=option],.language-picker-options button{min-height:42px}
+
+/* Hangar / home */
+#panel{
+  width:min(100%,920px);
+  padding:clamp(20px,4vw,42px);
+  border-color:rgba(102,190,239,.25);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(38,119,168,.2),transparent 43%),
+    linear-gradient(145deg,rgba(12,24,41,.98),rgba(5,10,19,.99));
+}
+#panel>.eyebrow{margin:0 0 12px}
+.home-utility-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.home-status{padding:7px 10px;border:1px solid rgba(109,231,188,.22);border-radius:999px;background:rgba(39,142,111,.09);color:#8df0c9;font-size:8px;letter-spacing:.12em;font-weight:850}
+.home-language-picker{display:flex;align-items:center;gap:8px}
+.home-language-picker>span{font-size:8px;color:#849bb4;letter-spacing:.13em}
+.taviro-logo-emblem{width:clamp(64px,10vw,94px);height:clamp(64px,10vw,94px);display:grid;place-items:center;margin:14px auto 10px;border:1px solid rgba(118,215,255,.24);border-radius:24px;background:radial-gradient(circle,rgba(74,193,255,.18),rgba(9,20,34,.3) 68%);box-shadow:0 0 50px rgba(56,169,231,.12),inset 0 0 28px rgba(83,187,255,.1)}
+.taviro-logo-emblem img{width:76%;height:76%;object-fit:contain}
+#panel>h1,#panel>.lead{text-align:center}
+#panel>.lead{max-width:520px;margin:0 auto 12px}
+#panel>.key-hint{margin:16px 0 18px}
+#panel .start-cta{max-width:440px;margin:16px auto 24px}
+.loadout-select,.contract-select,.pilot-card,.local-pilot-card{
+  padding:clamp(14px,2.4vw,20px);border:1px solid var(--tn-border);
+  border-radius:16px;background:rgba(7,16,29,.68);
+}
+.loadout-heading,.contract-select-heading{display:grid;gap:6px;text-align:left;margin-bottom:12px}
+.loadout-heading strong,.contract-select-heading strong{font-size:12px;letter-spacing:.1em;color:#e8f6ff}
+.loadout-options,.contract-options{gap:10px}
+.loadout-option,.contract-option,.skin-option,.pilot-flag-option{
+  border:1px solid rgba(121,165,204,.2);border-radius:13px;
+  background:linear-gradient(145deg,rgba(19,34,53,.92),rgba(8,15,27,.95));
+  color:#dceeff;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s;
+}
+.loadout-option:hover,.contract-option:hover,.skin-option:hover,.pilot-flag-option:hover{transform:translateY(-2px);border-color:rgba(105,213,255,.55)}
+.loadout-option.selected,.contract-option.selected,.skin-option.selected,.pilot-flag-option.selected{
+  border-color:#6ad8ff;background:linear-gradient(145deg,rgba(22,68,94,.8),rgba(9,24,40,.98));
+  box-shadow:inset 0 0 22px rgba(68,186,238,.1),0 0 20px rgba(68,186,238,.08);
+}
+.loadout-option strong,.contract-option strong{color:#f1f8ff}
+.loadout-option small,.contract-option small{color:#9bb1c8}
+.loadout-selection-brief,.contract-selection-brief{color:#9edfff}
+.menu-footer{border-color:var(--tn-border);color:#8fa4bc}
+
+/* Career cards, reward center, collection and generated lists */
+.local-pilot-card,.reward-center-intro,.reward-center-lore,.skin-picker,.online-section,
+.account-progress,.account-profile,.account-auth-form,.settings-options,.meta-option,
+.run-stat,.upgrade-card,.leader-row,.achievement-card,.career-card{
+  border-color:var(--tn-border);
+}
+.reward-center-panel,.skin-shop-panel,.online-panel{width:min(100%,940px);padding:clamp(18px,3vw,32px)}
+.skin-shop-top,.online-section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--tn-border)}
+.reward-center-intro,.reward-center-lore,.skin-picker,.online-section{
+  border:1px solid var(--tn-border);border-radius:16px;
+  background:linear-gradient(145deg,rgba(16,32,51,.72),rgba(7,14,25,.88));
+}
+.reward-center-intro{padding:clamp(16px,3vw,26px);margin-top:16px}
+.reward-center-emblem{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 12px;border:1px solid rgba(104,211,255,.35);border-radius:18px;background:radial-gradient(circle,rgba(69,188,245,.18),transparent 70%);color:#a8eaff;font-size:30px}
+.reward-center-intro>strong{color:#e9f8ff;letter-spacing:.12em}
+.reward-center-lore{padding:15px;margin-top:16px}
+.reward-center-lore small{color:#8bdfff;letter-spacing:.14em}
+.reward-center-lore p{color:#a8bbd0;line-height:1.65}
+.skin-picker{padding:16px;margin-top:16px}
+.skin-picker-heading{display:grid;gap:6px}
+.skin-picker-heading strong{color:#e8f6ff;letter-spacing:.1em}
+.skin-unlock-intro{color:#a2b6cc;line-height:1.6}
+.skin-options{gap:10px}
+.skin-option{min-height:100px;padding:13px}
+.skin-option>span{color:#e9f7ff}
+.skin-option small{color:#92a9c1}
+.leaderboard-list{display:grid;gap:7px}
+.leader-row{
+  min-height:64px;padding:11px 13px;border:1px solid rgba(119,164,205,.16);
+  border-radius:12px;background:rgba(9,19,33,.76);
+}
+.leader-rank{color:#82dfff;font-variant-numeric:tabular-nums}
+.leader-score{color:#a7e8ff;font-variant-numeric:tabular-nums}
+.leader-identity strong{color:#eaf6ff}
+.leader-identity small{color:#8ea6c0}
+.leader-avatar{border:1px solid rgba(114,207,255,.3);box-shadow:0 0 18px rgba(69,184,242,.08)}
+.region-ranking-tab{min-height:40px;border-color:var(--tn-border);border-radius:10px;background:rgba(8,18,31,.9);color:#9ab0c8}
+.region-ranking-tab.selected{border-color:#68d9ff;color:#e4f8ff;background:rgba(27,88,119,.4)}
+.empty-state{padding:20px;border:1px dashed rgba(121,169,208,.25);border-radius:12px;background:rgba(7,16,28,.55);color:#9eb3c9;line-height:1.6;text-align:center}
+
+/* Account, forms, settings and progression */
+.account-status{padding:11px 13px;border:1px solid var(--tn-border);border-radius:11px;background:rgba(8,20,34,.72);color:#a9c1d9}
+.account-panel input:not([type=checkbox]):not([type=range]),.account-panel select,
+.settings-options input,.settings-options select,.settings-options textarea{
+  accent-color:#65d9ff;
+}
+.account-panel input:not([type=checkbox]):not([type=range]),.account-panel select{
+  min-height:44px;padding:10px 12px;border:1px solid rgba(123,170,209,.24);border-radius:10px;background:#071321;color:#edf7ff;
+}
+.settings-options{display:grid;gap:10px}
+.settings-options>label,.settings-language{
+  min-height:58px;padding:12px 14px;border:1px solid rgba(119,164,205,.17);border-radius:12px;background:rgba(8,18,31,.7);
+}
+.settings-options label span strong{color:#e5f4ff}
+.settings-options label span small{color:#8fa7c0}
+.meta-option{border:1px solid rgba(119,164,205,.2);border-radius:12px;background:rgba(9,20,34,.82)}
+.meta-option strong{color:#e9f7ff}
+.meta-option small{color:#94abc3}
+.meta-option button{border:1px solid rgba(101,217,255,.3);border-radius:9px;background:rgba(24,75,101,.38);color:#bcecff}
+.run-stat{border:1px solid rgba(119,164,205,.2);border-radius:12px;background:rgba(9,20,34,.8)}
+.run-stat strong{color:#eaf8ff;font-variant-numeric:tabular-nums}
+.run-stat small{color:#91a8c0}
+.upgrade-card{border-radius:15px;background:linear-gradient(145deg,rgba(15,30,48,.96),rgba(7,13,23,.98))}
+.upgrade-card h3{color:#eff8ff}
+.upgrade-card p{color:#9fb3c9}
+#toast{border-color:rgba(105,211,255,.35);border-radius:12px;background:#091827;color:#c4efff;box-shadow:var(--tn-shadow)}
+
+/* Live HUD remains deliberately clear above the playfield */
+.hud{padding:clamp(12px,2vw,22px) clamp(14px,3vw,38px)}
+.top-hud{background:linear-gradient(180deg,rgba(3,8,16,.9),rgba(3,8,16,.25),transparent)}
+.bottom-hud{background:linear-gradient(0deg,rgba(3,8,16,.92),rgba(3,8,16,.3),transparent)}
+.brand{color:#eff8ff}
+.stat small,.health-wrap>span,.xp-wrap>span,.combo-wrap small{color:#9bb1c9}
+.icon-button{backdrop-filter:blur(10px)}
+.meter{background:rgba(132,166,198,.2)}
+.contract-hud{border-color:rgba(105,211,255,.3);border-radius:12px;backdrop-filter:blur(12px)}
+
+/* Cinematic intro */
+.cinematic-intro{background:#030711}
+.intro-content{width:min(100%,620px);padding:clamp(22px,5vw,46px);border:1px solid rgba(112,198,239,.2);border-radius:24px;background:linear-gradient(145deg,rgba(10,22,39,.8),rgba(3,8,17,.82));box-shadow:var(--tn-shadow);backdrop-filter:blur(12px)}
+.intro-enter{border-radius:12px;background:linear-gradient(110deg,#eafaff,#8edfff);color:#04101b}
+.intro-skip{border-radius:10px;border:1px solid var(--tn-border);background:rgba(9,20,34,.8);color:#b9d4e9}
+
+/* Small-screen and landscape behavior */
+@media(max-width:700px){
+  .overlay{padding:10px}
+  .panel{max-height:calc(100dvh - 20px);padding:20px;border-radius:18px}
+  #panel{padding:18px;max-height:calc(100dvh - 16px)}
+  .home-utility-row{gap:8px}
+  .home-status{font-size:7px}
+  .loadout-options,.contract-options{grid-template-columns:1fr}
+  .loadout-option,.contract-option{min-height:68px}
+  .skin-shop-top{align-items:flex-start}
+  .reward-center-panel,.skin-shop-panel,.online-panel{padding:16px}
+  .leader-row{grid-template-columns:26px 34px minmax(0,1fr) auto;gap:8px;padding:9px}
+  .leader-score{font-size:11px}
+  .online-section{padding:12px}
+  .region-ranking-tabs{gap:5px}
+  .region-ranking-tab{padding:8px 5px;font-size:9px}
+  .intro-content{padding:22px 18px}
+}
+@media(max-width:390px){
+  .panel{padding:16px}
+  #panel{padding:15px}
+  .home-language-picker>span{display:none}
+  .home-status{max-width:100%;white-space:normal}
+  .stat{min-width:34px}
+  .leader-row{grid-template-columns:22px 30px minmax(0,1fr) auto;gap:6px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .overlay{place-items:start center}
+  .panel,#panel{max-height:calc(100dvh - 16px);overflow:auto}
+  .taviro-logo-emblem{width:48px;height:48px;margin:4px auto}
+  #panel>.key-hint{margin:8px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
