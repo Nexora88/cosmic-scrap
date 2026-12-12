@@ -20,6 +20,7 @@ import {applyDuplicateCompensation,getCapsuleSellValue,isCapsuleCosmeticSellable
 import {COSMETIC_REWARDS} from "./systems/CosmeticCatalog.js";
 import {COSMETIC_STORAGE_KEYS,normalizeOwnedCosmetics} from "./systems/Cosmetics.js";
 import {CAPSULE_COPY} from "./systems/CapsuleLocale.js";
+import {getVibrationCopy,localizeVibrationUI} from "./systems/VibrationLocale.js";
 import {FLAG_UNLOCKS,FLAG_PRICES,captureRegion,recordRaidWin,isFlagUnlocked,isSkinUnlocked,countryCodeForFlag,purchaseFlag} from "./systems/RegionProgress.js";
 const $=id=>document.getElementById(id),canvas=$("game"),input=new Input(canvas),hud=new HUD(),levelScreen=new LevelUpScreen(),deathScreen=new DeathScreen(),mainMenu=new MainMenu(),metaMenu=new UpgradeMenu();
 if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)$("app").classList.add("low-end-device");
@@ -120,7 +121,7 @@ class AudioSystem{
  riftSeal(){this.tone(440,.12,"sine",.025,660)}
  riftEcho(){this.tone(300,.1,"triangle",.02,500)}
  sectorUnlock(){/* Keep the energetic gameplay soundtrack running; use a short, bright unlock sting instead of replacing it with the slow discovery bed. */this.tone(520,.12,"triangle",.04,980);setTimeout(()=>this.tone(880,.16,"sine",.035,1480),85);this.haptic("sector")}
- galaxyDiscovery(){window.dispatchEvent(new CustomEvent("taviro:music-scene",{detail:{scene:"discovery",duration:8500}}))}
+ galaxyDiscovery(){this.tone(180,.42,"sine",.055,620);setTimeout(()=>this.tone(420,.38,"triangle",.045,1180),170);setTimeout(()=>this.tone(920,.5,"sine",.04,1680),430);this.haptic("galaxy");window.dispatchEvent(new CustomEvent("taviro:music-scene",{detail:{scene:"discovery",duration:7200}}))}
  capsuleCharge(){this.tone(92,.34,"sine",.055,240);this.tone(440,.18,"triangle",.024,680);this.haptic("capsuleCharge")}
  capsuleRelease(){this.tone(160,.48,"sawtooth",.05,920);this.tone(760,.2,"sine",.022,1480);this.haptic("capsuleWarp")}
  capsuleGlitch(){this.tone(1240,.11,"square",.028,180);this.tone(260,.18,"sawtooth",.018,70);this.haptic("capsuleGlitch")}
@@ -186,6 +187,9 @@ $("export-playtest-log")?.addEventListener("click",()=>{try{const logs=JSON.pars
 window.addEventListener("resize",()=>game?.resize());
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&game?.running&&$("settings-screen").hidden){event.preventDefault();$("pause").click()}});
 const soundSetting=$("setting-sound"),volumeSetting=$("setting-volume"),vibrationSetting=$("setting-vibration"),effectsSetting=$("setting-reduced-effects");
+const activeLocale=()=>{try{return localStorage.getItem("cosmic-scrap-language")||"en"}catch{return"en"}};
+const updateVibrationLocale=()=>localizeVibrationUI(activeLocale());
+updateVibrationLocale();window.addEventListener("cosmic-scrap:language-changed",updateVibrationLocale);
 if(soundSetting)soundSetting.checked=audio.enabled;
 if(volumeSetting){volumeSetting.value=String(Math.round(audio.volume*100));$("setting-volume-value").textContent=Math.round(audio.volume*100)+"%"}
 if(vibrationSetting)vibrationSetting.checked=audio.vibration;
@@ -428,6 +432,30 @@ window.addEventListener("cosmic-scrap:capsule-reward",event=>{
  toast(translateText("ANADOLU ATEŞİ · ")+translateText("ADDED TO COLLECTION"));
 });
 const skinShopScreen=$("skin-shop-screen"),skinShopOpen=$("skin-shop-open"),skinShopClose=$("skin-shop-close");
+const rewardCenterScreen=$("reward-center-screen"),rewardCenterOpen=$("reward-center-open"),rewardCenterClose=$("reward-center-close");
+rewardCenterOpen?.addEventListener("click",()=>{
+ if(game?.running)return;
+ audio.ui();
+ $("overlay").hidden=true;
+ if(skinShopScreen)skinShopScreen.hidden=true;
+ if(rewardCenterScreen)rewardCenterScreen.hidden=false;
+ rewardCenterClose?.focus();
+});
+rewardCenterClose?.addEventListener("click",()=>{
+ audio.ui();
+ if(rewardCenterScreen)rewardCenterScreen.hidden=true;
+ $("overlay").hidden=false;
+ rewardCenterOpen?.focus();
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&rewardCenterScreen&&!rewardCenterScreen.hidden){
+  event.preventDefault();
+  rewardCenterScreen.hidden=true;
+  $("overlay").hidden=false;
+  rewardCenterOpen?.focus();
+ }
+});
+
 skinShopOpen?.addEventListener("click",()=>{
  if(game?.running)return;
  audio.ui();

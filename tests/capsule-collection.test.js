@@ -1,4 +1,5 @@
 import test from "node:test";
+import { CAPSULE_COPY } from "../js/systems/CapsuleLocale.js";
 import assert from "node:assert/strict";
 import {
   CAPSULE_DUPLICATE_COMPENSATION,
@@ -55,4 +56,15 @@ test("duplicate compensation safely handles invalid profiles and amounts", () =>
   const profile={scrapCore:10};
   assert.equal(applyDuplicateCompensation(profile,-4),0);
   assert.equal(profile.scrapCore,10);
+});
+
+test("capsule stage and odds copy exist in all nine supported locales", () => {
+  for (const locale of ["en","tr","pt-BR","es","ru","id","de","fr","ja"]) {
+    const copy = CAPSULE_COPY[locale];
+    for (const key of ["stage1","stage2","stage3","charging","opening","reveal","odds","open","capsule","protocol","ready","empty","copper","iron","silver","gold","platinum","titanium","obsidian","elite"]) {
+      assert.equal(typeof copy[key], "string", locale + " is missing " + key);
+      assert.ok(copy[key].trim().length > 0, locale + " has empty " + key);
+    }
+  }
+  assert.notEqual(CAPSULE_COPY.tr.odds, CAPSULE_COPY.en.odds);
 });
