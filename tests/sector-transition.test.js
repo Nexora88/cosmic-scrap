@@ -9,12 +9,13 @@ test("ordinary sector shift keeps its established short timing",()=>{
  assert.equal(advanceSectorTransition(state,2.6).done,true);
 });
 
-test("galaxy arrival keeps the established 7.8-second cinematic without changing game simulation",()=>{
+test("galaxy arrival keeps the established 7.2-second cinematic without changing game simulation",()=>{
  const state=createSectorTransition({id:"nova",galaxy:2},true);
- assert.equal(state.duration,7.8);
+ assert.equal(state.duration,7.2);
  assert.equal(state.isGalaxyTransition,true);
- assert.equal(advanceSectorTransition(state,7.7).done,false);
- assert.equal(advanceSectorTransition(state,.1).done,true);
+ assert.equal(state.stars.length,72);
+ assert.equal(advanceSectorTransition(state,7.05).done,false);
+ assert.equal(advanceSectorTransition(state,.2).done,true);
 });
 
 test("transition emits timed energy pulses without removing enemies",()=>{
@@ -30,6 +31,14 @@ test("transition progress is clamped and completion is stable",()=>{
  const result=advanceSectorTransition(state,20);
  assert.equal(result.done,true);
  assert.equal(result.progress,1);
+});
+
+test("galaxy arrival uses the dedicated discovery haptic instead of the short sector pulse",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const game=await readFile(new URL("../js/core/Game.js",import.meta.url),"utf8");
+ assert.match(game,/if\(galaxyChanged\)this\.callbacks\.audio\?\.galaxyDiscovery\?\.\(\);else this\.callbacks\.audio\?\.sectorUnlock\?\.\(\)/);
+ const main=await readFile(new URL("../js/main.js",import.meta.url),"utf8");
+ assert.match(main,/galaxyDiscovery\(\).*this\.haptic\("galaxy"\)/);
 });
 
 test("longer galaxy visuals do not extend the original meteor damage window",async()=>{

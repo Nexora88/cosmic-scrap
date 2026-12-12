@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { translations, REQUIRED_SETTINGS_FOOTER_KEYS, REQUIRED_ACCOUNT_RUNTIME_KEYS } from "../js/language.js";
 import { HOUSE_PROMO_LOCALES } from "../js/ui/HousePromoOverlay.js";
+import { getVibrationCopy } from "../js/systems/VibrationLocale.js";
 
 const locales=["en","tr","pt-BR","es","ru","id","de","fr","ja"];
 const baseURL=process.env.COSMIC_SCRAP_BASE_URL||"http://127.0.0.1:4173/";
@@ -30,14 +31,17 @@ try {
    await page.locator("#settings-open").click();
    await page.locator("#settings-screen").waitFor({state:"visible"});
    const rendered=normalizeText(await page.locator("#settings-screen").innerText());
-   for (const key of [...REQUIRED_SETTINGS_FOOTER_KEYS.slice(0,3), "Scales all procedural SFX ·", ...REQUIRED_SETTINGS_FOOTER_KEYS.slice(4,11)]) {
+   for (const key of [...REQUIRED_SETTINGS_FOOTER_KEYS.slice(0,3), "Scales all procedural SFX ·", ...REQUIRED_SETTINGS_FOOTER_KEYS.slice(4,5), ...REQUIRED_SETTINGS_FOOTER_KEYS.slice(6,11)]) {
     assert.ok(translations[locale][key],locale+" missing dictionary entry: "+key);
     assert.ok(rendered.includes(normalizeText(translations[locale][key])),locale+" settings screen missing translation: "+key+" => "+translations[locale][key]);
    }
+   const vibrationCopy=getVibrationCopy(locale);
+   for (const value of [vibrationCopy.label,vibrationCopy.hint,vibrationCopy.test]) assert.ok(rendered.includes(normalizeText(value)),locale+" vibration setting copy not localized: "+value);
    await page.locator("#settings-close").click();
-   await page.evaluate(async()=>{const {HUD}=await import("/js/ui/HUD.js");const hud=new HUD();const sample={region:{galaxy:2,name:{en:"DEBRIS BELT"},accent:"#4ddcff"},regionTransition:false,elapsed:0,level:1,score:0,player:{health:100,maxHealth:100},scrapCollected:0,xp:0,xpNext:100,combo:{multiplier:1,count:0},stormActive:false,contract:null};hud.update(sample);});
+   const localizedSectorNames=Object.fromEntries(locales.map(code=>[code,translations[code]["DEBRIS BELT"]||"DEBRIS BELT"]));
+   await page.evaluate(async localizedNames=>{const {HUD}=await import("/js/ui/HUD.js");const hud=new HUD();const sample={region:{galaxy:2,name:localizedNames,accent:"#4ddcff"},regionTransition:false,elapsed:0,level:1,score:0,player:{health:100,maxHealth:100},scrapCollected:0,xp:0,xpNext:100,combo:{multiplier:1,count:0},stormActive:false,contract:null};hud.update(sample);},localizedSectorNames);
    assert.equal(normalizeText(await page.locator("#sector-label").textContent()),normalizeText(translations[locale]["GALAXY"]+" 2 · "+translations[locale]["DEBRIS BELT"]),locale+" galaxy/sector HUD label not localized");
-   await page.evaluate(async()=>{const {HUD}=await import("/js/ui/HUD.js");const hud=new HUD();hud.update({region:{galaxy:2,name:{en:"DEBRIS BELT"},accent:"#4ddcff"},regionTransition:true,elapsed:0,level:1,score:0,player:{health:100,maxHealth:100},scrapCollected:0,xp:0,xpNext:100,combo:{multiplier:1,count:0},stormActive:false,contract:null});});
+   await page.evaluate(async localizedNames=>{const {HUD}=await import("/js/ui/HUD.js");const hud=new HUD();hud.update({region:{galaxy:2,name:localizedNames,accent:"#4ddcff"},regionTransition:true,elapsed:0,level:1,score:0,player:{health:100,maxHealth:100},scrapCollected:0,xp:0,xpNext:100,combo:{multiplier:1,count:0},stormActive:false,contract:null});},localizedSectorNames);
    assert.equal(normalizeText(await page.locator("#sector-label").textContent()),normalizeText(translations[locale]["BLACK HOLE TRANSIT"]),locale+" black-hole transit HUD label not localized");
    await page.locator("#account-open").click();
    await page.locator("#account-screen").waitFor({state:"visible"});

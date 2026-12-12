@@ -165,8 +165,8 @@ test("galaxy transitions use localized sector labels and only trigger discovery 
   const music = await read("js/systems/Music.js");
   const tracks = await read("assets/sounds/README.md");
   assert.match(game, /translateText\("GALAXY"\)[\s\S]*translateText\("SECTOR"\)/);
-  assert.match(game, /translateText\("NEW SECTOR: "\)\+translateText\(nextRegion\.name\.en\)/);
-  assert.match(game, /if\(galaxyChanged\)this\.callbacks\.audio\?\.galaxyDiscovery\?\.\(\)/);
+  assert.match(game, /nextRegion\.name\[lang\]\|\|nextRegion\.name\.en/);
+  assert.match(game, /if\(galaxyChanged\)this\.callbacks\.audio\?\.galaxyDiscovery\?\.\(\);else this\.callbacks\.audio\?\.sectorUnlock\?\.\(\)/);
   assert.match(music, /discovery: "\.\/assets\/sounds\/unknown-planets\.mp3"/);
   assert.match(tracks, /Beyond the Belt is reserved for actual galaxy discoveries/);
   assert.match(music, /this\.playScene\("discovery", \{ temporary: true, duration: duration \|\| 8500 \}\)/);
@@ -316,7 +316,7 @@ test("reduced-flash accessibility setting does not disable haptic feedback", asy
 
 test("service worker shell cache is bumped so updated localized game modules replace stale cached modules", async () => {
   const sw = await read("sw.js");
-  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v28"/);
+  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ "v32"/);
   assert.match(sw, /key !== CACHE_NAME/);
 });
 
